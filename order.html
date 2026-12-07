@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Р—Р°СЏРІРєР° вЂ” Р§РµС€РёСЂСЃРєРёР№ РєРѕС‚, РўРѕР»СЊСЏС‚С‚Рё</title>
+<meta name="description" content="РћСЃС‚Р°РІСЊС‚Рµ Р·Р°СЏРІРєСѓ РІ СЂРµСЃС‚РѕСЂР°РЅ-Р±Р°СЂ В«Р§РµС€РёСЂСЃРєРёР№ РєРѕС‚В»: Р±СЂРѕРЅСЊ СЃС‚РѕР»Р°, Р·Р°РєР°Р· РјРµРЅСЋ РёР»Рё РІРѕРїСЂРѕСЃ. РњС‹ РїРµСЂРµР·РІРѕРЅРёРј РїРѕ С‚РµР»РµС„РѕРЅСѓ +7 (8482) 36-25-03.">
+<meta name="yandex-verification" content="a81732cd8ebffbe4" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;top:-40px;left:8px;background:#b3243c;color:#fff;padding:8px 12px;border-radius:8px;z-index:50;font-weight:700">Рљ СЃРѕРґРµСЂР¶Р°РЅРёСЋ</a>
+
+<header class="site-head">
+  <span class="logo">Р§Рљ<small>РєР°С„Рµ</small></span>
+  <h1>Р§РµС€РёСЂСЃРєРёР№ РєРѕС‚</h1>
+  <p class="tag">Р РµСЃС‚РѕСЂР°РЅ-Р±Р°СЂ РІ РўРѕР»СЊСЏС‚С‚Рё</p>
+  <div class="meta">
+    <span>Р РµР¶РёРј СЂР°Р±РѕС‚С‹ вЂ” РµР¶РµРґРЅРµРІРЅРѕ 12:00 вЂ“ 23:00</span>
+    <span>РўРµР»РµС„РѕРЅ: +7 (8482) 36-25-03</span>
+  </div>
+</header>
+
+<nav class="site-nav wrap">
+  <a class="pill" href="index.html">Р“Р»Р°РІРЅР°СЏ</a>
+  <a class="pill" href="menu.html">РњРµРЅСЋ</a>
+  <a class="pill" href="reviews.html">РћС‚Р·С‹РІС‹</a>
+  <a class="pill active" href="order.html">Р—Р°СЏРІРєР°</a>
+</nav>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap">
+      <div class="page-banner reveal">
+        <h2>РћСЃС‚Р°РІСЊС‚Рµ Р·Р°СЏРІРєСѓ</h2>
+        <p>Р—Р°Р±СЂРѕРЅРёСЂСѓР№С‚Рµ СЃС‚РѕР», Р·Р°РєР°Р¶РёС‚Рµ Р±Р»СЋРґР° РёР»Рё Р·Р°РґР°Р№С‚Рµ РІРѕРїСЂРѕСЃ вЂ” РјС‹ РїРµСЂРµР·РІРѕРЅРёРј Рё РІСЃС‘ РїРѕРґС‚РІРµСЂРґРёРј.</p>
+      </div>
+
+      <form class="order-form reveal" id="orderForm" novalidate>
+        <div class="field">
+          <label for="name">РРјСЏ <span class="required">*</span></label>
+          <input type="text" id="name" name="name" required placeholder="РљР°Рє Рє РІР°Рј РѕР±СЂР°С‰Р°С‚СЊСЃСЏ">
+        </div>
+        <div class="field">
+          <label for="phone">РўРµР»РµС„РѕРЅ <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="type">Р§С‚Рѕ РІР°Рј РЅСѓР¶РЅРѕ</label>
+          <select id="type" name="type">
+            <option value="table">Р—Р°Р±СЂРѕРЅРёСЂРѕРІР°С‚СЊ СЃС‚РѕР»</option>
+            <option value="order">Р—Р°РєР°Р·Р°С‚СЊ РјРµРЅСЋ / РЅР°РІС‹РЅРѕСЃ</option>
+            <option value="question">Р’РѕРїСЂРѕСЃ РїРѕ РјРµРЅСЋ</option>
+            <option value="other">Р”СЂСѓРіРѕРµ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="guests">РљРѕР»РёС‡РµСЃС‚РІРѕ РіРѕСЃС‚РµР№</label>
+          <input type="number" id="guests" name="guests" min="1" max="100" placeholder="РќР°РїСЂРёРјРµСЂ, 4">
+        </div>
+        <div class="field">
+          <label for="date">Р–РµР»Р°РµРјР°СЏ РґР°С‚Р° Рё РІСЂРµРјСЏ</label>
+          <input type="text" id="date" name="date" placeholder="РќР°РїСЂРёРјРµСЂ, 14.12, 19:00">
+        </div>
+        <div class="field">
+          <label for="comment">РљРѕРјРјРµРЅС‚Р°СЂРёР№</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="РџРѕР¶РµР»Р°РЅРёСЏ, РѕСЃРѕР±С‹Рµ РїСЂРѕСЃСЊР±С‹, РІРѕРїСЂРѕСЃС‹"></textarea>
+        </div>
+
+        <div class="form-ok" id="formOk" role="status">РЎРїР°СЃРёР±Рѕ! Р—Р°СЏРІРєР° СЃРѕР±СЂР°РЅР°. Р’ WhatsApp РѕС‚РєСЂРѕРµС‚СЃСЏ СЃРѕРѕР±С‰РµРЅРёРµ СЃ РµС‘ С‚РµРєСЃС‚РѕРј вЂ” РѕС‚РїСЂР°РІСЊС‚Рµ РµРіРѕ РѕРґРЅРёРј РЅР°Р¶Р°С‚РёРµРј, Рё РјС‹ РїРµСЂРµР·РІРѕРЅРёРј РІР°Рј.</div>
+
+        <button class="btn" type="submit">РћС‚РїСЂР°РІРёС‚СЊ Р·Р°СЏРІРєСѓ</button>
+        <p class="form-note">РћС‚РїСЂР°РІР»СЏСЏ Р·Р°СЏРІРєСѓ, РІС‹ СЃРѕРіР»Р°С€Р°РµС‚РµСЃСЊ РЅР° РѕР±СЂР°Р±РѕС‚РєСѓ РїРµСЂСЃРѕРЅР°Р»СЊРЅС‹С… РґР°РЅРЅС‹С…. Р—Р°СЏРІРєР° РїРµСЂРµРґР°С‘С‚СЃСЏ С‡РµСЂРµР· WhatsApp РЅР° РЅРѕРјРµСЂ +7 (8482) 36-25-03.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Р РµСЃС‚РѕСЂР°РЅ-Р±Р°СЂ В«Р§РµС€РёСЂСЃРєРёР№ РєРѕС‚В» В· РўРѕР»СЊСЏС‚С‚Рё</p>
+    <p class="phone">+7 (8482) 36-25-03</p>
+    <p>Р•Р¶РµРґРЅРµРІРЅРѕ 12:00 вЂ“ 23:00</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var form=document.getElementById('orderForm');
+  var ok=document.getElementById('formOk');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name');
+    var phone=document.getElementById('phone');
+    var valid=true;
+    [name,phone].forEach(function(f){f.setAttribute('aria-invalid','false');});
+    if(!name.value.trim()){name.setAttribute('aria-invalid','true');name.focus();valid=false;}
+    if(valid&&!phone.value.trim()){phone.setAttribute('aria-invalid','true');phone.focus();valid=false;}
+    if(!valid)return;
+
+    var type=document.getElementById('type').value;
+    var typeLabel=(document.getElementById('type').selectedOptions[0]||{}).text||'';
+    var guests=document.getElementById('guests').value.trim();
+    var date=document.getElementById('date').value.trim();
+    var comment=document.getElementById('comment').value.trim();
+
+    var lines=[
+      'Р—Р°СЏРІРєР° СЃ СЃР°Р№С‚Р° В«Р§РµС€РёСЂСЃРєРёР№ РєРѕС‚В»',
+      'РРјСЏ: '+name.value.trim(),
+      'РўРµР»РµС„РѕРЅ: '+phone.value.trim(),
+      'РўРёРї: '+typeLabel
+    ];
+    if(guests)lines.push('Р“РѕСЃС‚РµР№: '+guests);
+    if(date)lines.push('Р”Р°С‚Р°/РІСЂРµРјСЏ: '+date);
+    if(comment)lines.push('РљРѕРјРјРµРЅС‚Р°СЂРёР№: '+comment);
+
+    var waUrl='https://wa.me/78482362503?text='+encodeURIComponent(lines.join('\n'));
+    window.open(waUrl,'_blank');
+
+    ok.style.display='block';
+    form.querySelector('button[type=submit]').disabled=true;
+    var reset=document.createElement('button');
+    reset.type='button';
+    reset.className='btn';
+    reset.textContent='РћС‚РїСЂР°РІРёС‚СЊ РµС‰С‘ РѕРґРЅСѓ Р·Р°СЏРІРєСѓ';
+    reset.style.marginTop='4px';
+    reset.addEventListener('click',function(){
+      form.reset();
+      ok.style.display='none';
+      form.querySelector('button[type=submit]').disabled=false;
+      reset.remove();
+    });
+    form.insertBefore(reset, form.querySelector('.form-note'));
+  });
+});
+</script>
+</body>
+</html>
