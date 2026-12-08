@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Заявка — Чеширский кот, Тольятти</title>
 <meta name="description" content="Оставьте заявку в ресторан-бар «Чеширский кот»: бронь стола, заказ меню или вопрос. Мы перезвоним по телефону +7 (8482) 36-25-03.">
-<meta name="yandex-verification" content="fa32f8887cd6f477" />
+<meta name="yandex-verification" content="331d810aba493493" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -68,10 +68,23 @@
           <textarea id="comment" name="comment" rows="3" placeholder="Пожелания, особые просьбы, вопросы"></textarea>
         </div>
 
-        <div class="form-ok" id="formOk" role="status">Спасибо! Заявка собрана. В WhatsApp откроется сообщение с её текстом — отправьте его одним нажатием, и мы перезвоним вам.</div>
+        <div class="field">
+          <span class="field-label" id="channelLabel">Куда отправить заявку</span>
+          <div class="channel-row" role="radiogroup" aria-labelledby="channelLabel">
+            <button type="button" class="channel" data-channel="tg" aria-pressed="true" tabindex="0">
+              <span class="channel-ico tg">TG</span><span>Telegram</span>
+            </button>
+            <button type="button" class="channel" data-channel="vk" aria-pressed="false" tabindex="0">
+              <span class="channel-ico vk">VK</span><span>ВКонтакте</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-ok" id="formOk" role="status">Спасибо! Заявка собрана. Сейчас откроется выбранный мессенджер с готовым текстом — отправьте его одним нажатием, и мы перезвоним вам.</div>
 
         <button class="btn" type="submit">Отправить заявку</button>
-        <p class="form-note">Отправляя заявку, вы соглашаетесь на обработку персональных данных. Заявка передаётся через WhatsApp на номер +7 (8482) 36-25-03.</p>
+        <p class="form-note">Отправляя заявку, вы соглашаетесь на обработку персональных данных. Заявка передаётся через выбранный мессенджер (Telegram или ВКонтакте).</p>
+        <div class="form-note" style="margin-top:6px" id="directChannelHint">Быстрая отправка: <a href="https://t.me/cheshircafe" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/checattlt" target="_blank" rel="noopener">ВКонтакте</a></div>
       </form>
     </div>
   </section>
@@ -89,6 +102,21 @@
 document.addEventListener('DOMContentLoaded',function(){
   var form=document.getElementById('orderForm');
   var ok=document.getElementById('formOk');
+  var channels=Array.prototype.slice.call(document.querySelectorAll('.channel'));
+  var current='tg';
+
+  channels.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      current=ch.getAttribute('data-channel');
+      channels.forEach(function(c){c.setAttribute('aria-pressed', c===ch?'true':'false');});
+    });
+    ch.addEventListener('keydown',function(e){
+      var idx=channels.indexOf(ch);
+      if(e.key==='ArrowRight'){e.preventDefault();channels[(idx+1)%channels.length].focus();}
+      else if(e.key==='ArrowLeft'){e.preventDefault();channels[(idx+channels.length-1)%channels.length].focus();}
+    });
+  });
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('name');
@@ -115,8 +143,20 @@ document.addEventListener('DOMContentLoaded',function(){
     if(date)lines.push('Дата/время: '+date);
     if(comment)lines.push('Комментарий: '+comment);
 
-    var waUrl='https://wa.me/78482362503?text='+encodeURIComponent(lines.join('\n'));
-    window.open(waUrl,'_blank');
+    var text=lines.join('\n');
+    var url;
+    if(current==='tg'){
+      url='https://t.me/cheshircafe?text='+encodeURIComponent(text);
+    }else{
+      url='https://vk.ru/checattlt';
+    }
+    window.open(url,'_blank');
+    if(current==='vk'){ ok.firstChild.textContent='Заявка собрана. ВКонтакте откроется диалог — вставьте туда текст заявки (он скопирован в буфер обмена) и отправьте.';
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+      try{document.execCommand('copy');}catch(err){}
+    }else{
+      ok.firstChild.textContent='Спасибо! Заявка собрана. В Telegram откроется сообщение с её текстом — отправьте его одним нажатием, и мы перезвоним вам.';
+    }
 
     ok.style.display='block';
     form.querySelector('button[type=submit]').disabled=true;
@@ -129,6 +169,8 @@ document.addEventListener('DOMContentLoaded',function(){
       form.reset();
       ok.style.display='none';
       form.querySelector('button[type=submit]').disabled=false;
+      channels.forEach(function(c){c.setAttribute('aria-pressed', c===channels[0]?'true':'false');});
+      current='tg';
       reset.remove();
     });
     form.insertBefore(reset, form.querySelector('.form-note'));
