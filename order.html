@@ -80,7 +80,7 @@
           </div>
         </div>
 
-        <div class="form-ok" id="formOk" role="status">Спасибо! Заявка собрана. Сейчас откроется выбранный мессенджер с готовым текстом — отправьте его одним нажатием, и мы перезвоним вам.</div>
+        <div class="form-ok" id="formOk" role="status">Заявка собрана. Откроется выбранный мессенджер — вставьте текст заявки (он уже скопирован в буфер обмена) и отправьте.</div>
 
         <button class="btn" type="submit">Отправить заявку</button>
         <p class="form-note">Отправляя заявку, вы соглашаетесь на обработку персональных данных. Заявка передаётся через выбранный мессенджер (Telegram или ВКонтакте).</p>
@@ -146,17 +146,14 @@ document.addEventListener('DOMContentLoaded',function(){
     var text=lines.join('\n');
     var url;
     if(current==='tg'){
-      url='https://t.me/cheshircafe?text='+encodeURIComponent(text);
+      url='https://t.me/cheshircafe';
     }else{
       url='https://vk.ru/checattlt';
     }
     window.open(url,'_blank');
-    if(current==='vk'){ ok.firstChild.textContent='Заявка собрана. ВКонтакте откроется диалог — вставьте туда текст заявки (он скопирован в буфер обмена) и отправьте.';
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
-      try{document.execCommand('copy');}catch(err){}
-    }else{
-      ok.firstChild.textContent='Спасибо! Заявка собрана. В Telegram откроется сообщение с её текстом — отправьте его одним нажатием, и мы перезвоним вам.';
-    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+    try{document.execCommand('copy');}catch(err){}
+    ok.firstChild.textContent='Заявка собрана. Откроется чат '+(current==='tg'?'Telegram':'ВКонтакте')+' — вставьте туда текст заявки (он скопирован в буфер обмена) и отправьте.';
 
     ok.style.display='block';
     form.querySelector('button[type=submit]').disabled=true;
