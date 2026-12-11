@@ -84,7 +84,7 @@
 
         <button class="btn" type="submit">Отправить заявку</button>
         <p class="form-note">Отправляя заявку, вы соглашаетесь на обработку персональных данных. Заявка передаётся через выбранный мессенджер (Telegram или ВКонтакте).</p>
-        <div class="form-note" style="margin-top:6px" id="directChannelHint">Быстрая отправка: <a href="https://t.me/cheshircafe" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.ru/checattlt" target="_blank" rel="noopener">ВКонтакте</a></div>
+        <div class="form-note" style="margin-top:6px" id="directChannelHint">Быстрая отправка: <a href="https://t.me/cheshircafe" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.me/checattlt" target="_blank" rel="noopener">ВКонтакте</a></div>
       </form>
     </div>
   </section>
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(current==='tg'){
       url='https://t.me/cheshircafe';
     }else{
-      url='https://vk.ru/checattlt';
+      url='https://vk.me/checattlt';
     }
     window.open(url,'_blank');
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
